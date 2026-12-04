@@ -1,0 +1,10 @@
+{
+  "description": "A web application built around the supplied screenshots, preserving their page designs while providing users with a functioning, easy-to-navigate experience.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

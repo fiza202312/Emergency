@@ -1,0 +1,814 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Inter:Regular";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Inter:Medium";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Inter:Semi Bold";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Inter:Bold";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Inter:Extra Bold";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+}
+@font-face {
+  font-family: "SF Pro:Regular";
+  src: url("https://static.figma.com/font/SF-Pro_1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "SF Pro:Medium";
+  src: url("https://static.figma.com/font/SF-Pro_1") format("woff2");
+  font-style: normal;
+  font-weight: 510;
+}
+@font-face {
+  font-family: "SF Pro:Semibold";
+  src: url("https://static.figma.com/font/SF-Pro_1") format("woff2");
+  font-style: normal;
+  font-weight: 590;
+}
+@font-face {
+  font-family: "Roboto:Regular";
+  src: url("https://static.figma.com/font/Roboto_wdth_wght__3") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Roboto:Medium";
+  src: url("https://static.figma.com/font/Roboto_wdth_wght__3") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Merge One:Regular";
+  src: url("https://static.figma.com/font/MergeOne-Regular_1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: white;
+  }
+  body {
+    min-width: 320px;
+    min-height: 100dvh;
+    background: white;
+    color: #000;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #fff;
+  font-family: "Inter:Regular", Arial, sans-serif;
+}
+.home-indicator {
+  position: fixed;
+  z-index: 20;
+  bottom: 8px;
+  left: 50%;
+  width: 144px;
+  height: 5px;
+  border-radius: 100px;
+  transform: translateX(-50%);
+}
+.back-button {
+  position: absolute;
+  z-index: 5;
+  top: 11.7dvh;
+  left: max(29px, calc(50% - 172px));
+  font:
+    700 28px/1 "Inter:Bold",
+    sans-serif;
+}
+.settings-button {
+  position: absolute;
+  top: 12.2dvh;
+  right: max(16px, calc(50% - 185px));
+  width: 24px;
+  height: 24px;
+}
+.settings-button img {
+  width: 24px;
+  height: 24px;
+}
+
+/* Dialer */
+.contact-add {
+  position: absolute;
+  top: 6.8dvh;
+  right: max(18px, calc(50% - 182px));
+  width: 25px;
+  height: 25px;
+  border: 2px solid #007aff;
+  border-radius: 50%;
+  color: #007aff;
+  font: 700 18px/19px sans-serif;
+}
+.contact-add span {
+  position: absolute;
+  left: -7px;
+  bottom: -6px;
+  background: #007aff;
+  color: white;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  font-size: 12px;
+  line-height: 12px;
+}
+.dialed-number {
+  position: absolute;
+  top: 12dvh;
+  left: 0;
+  right: 0;
+  height: 70px;
+  text-align: center;
+  font:
+    400 37px/41px "SF Pro:Regular",
+    sans-serif;
+}
+.keypad {
+  position: absolute;
+  top: 27.5dvh;
+  left: 50%;
+  width: min(283px, calc(100vw - 70px));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(3, 78px);
+  justify-content: space-between;
+  row-gap: 18px;
+}
+.dial-key {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: rgba(120, 120, 128, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #000;
+}
+.dial-key > span {
+  font:
+    400 37px/37px "SF Pro:Regular",
+    sans-serif;
+  letter-spacing: 0.4px;
+}
+.dial-key small {
+  height: 11px;
+  font:
+    590 10px/10px "SF Pro:Semibold",
+    sans-serif;
+  letter-spacing: 1.2px;
+}
+.dial-actions {
+  position: absolute;
+  top: calc(27.5dvh + 384px);
+  left: 50%;
+  width: min(283px, calc(100vw - 70px));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(3, 78px);
+  justify-content: space-between;
+}
+.sos-button,
+.call-button {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  color: white;
+}
+.sos-button {
+  background: #c2252c;
+  font:
+    700 24px/1 "Inter:Bold",
+    sans-serif;
+}
+.call-button {
+  background: #34c759;
+  position: relative;
+}
+.phone-glyph {
+  display: block;
+  width: 29px;
+  height: 16px;
+  margin: auto;
+  border: 7px solid white;
+  border-top: 0;
+  border-radius: 0 0 18px 18px;
+  transform: rotate(45deg);
+  color: transparent;
+}
+.delete-button {
+  opacity: 0;
+  font-size: 25px;
+  transition: opacity 0.2s;
+}
+.delete-button.visible {
+  opacity: 1;
+}
+.phone-tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 31px;
+  height: 48px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: rgba(255, 255, 255, 0.96);
+}
+.phone-tabs button {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  color: #999;
+  font-family: "SF Pro:Medium";
+}
+.phone-tabs button > span {
+  height: 28px;
+  font-size: 27px;
+  line-height: 26px;
+}
+.phone-tabs small {
+  font-size: 10px;
+}
+.phone-tabs .active {
+  color: #007aff;
+}
+
+/* Emergency home */
+.emergency-title {
+  position: absolute;
+  top: 11.5dvh;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #b5252b;
+  font: 700 32px/1.2 "Inter:Bold";
+}
+.hero-heading {
+  position: absolute;
+  top: 19.8dvh;
+  left: 50%;
+  width: min(334px, 84vw);
+  transform: translateX(-50%);
+  text-align: center;
+  font: 800 24px/1.2 "Inter:Extra Bold";
+}
+.ambulance-art {
+  position: absolute;
+  top: 27.5dvh;
+  left: 50%;
+  width: min(290px, 74vw);
+  transform: translateX(-50%);
+}
+.home-mic-art {
+  position: absolute;
+  top: 62.7dvh;
+  left: 50%;
+  width: 113px;
+  height: 113px;
+  transform: translateX(-50%);
+}
+.home-actions {
+  position: absolute;
+  left: 50%;
+  bottom: max(58px, 6.8dvh);
+  width: min(339px, calc(100% - 48px));
+  transform: translateX(-50%);
+}
+.home-actions h3 {
+  margin-bottom: 7px;
+  text-align: center;
+  font: 600 20px/1.2 "Inter:Semi Bold";
+}
+.primary-button,
+.secondary-button {
+  width: 100%;
+  height: 49px;
+  padding: 0 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 10px;
+  font: 600 16px/1 "Inter:Semi Bold";
+}
+.primary-button {
+  background: #b5252b;
+  color: white;
+  margin-bottom: 9px;
+}
+.secondary-button {
+  border: 1px solid #b5252b;
+  color: #000;
+  background: white;
+}
+
+/* Help picker */
+.help-options {
+  position: absolute;
+  top: 39.2dvh;
+  left: 50%;
+  width: min(304px, calc(100% - 48px));
+  transform: translateX(-50%);
+}
+.help-options h1 {
+  margin-bottom: 11px;
+  font: 600 20px/1.25 "Inter:Semi Bold";
+  white-space: nowrap;
+}
+.option-card {
+  width: 100%;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #c6c6c6;
+  border-radius: 10px;
+  text-align: left;
+}
+.option-card + .option-card {
+  margin-top: 6px;
+}
+.option-card.highlighted {
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+.option-card img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.option-card span {
+  display: flex;
+  flex-direction: column;
+}
+.option-card strong {
+  font: 500 16px/1.2 "Inter:Medium";
+}
+.option-card small {
+  font: 400 12px/1.2 "Inter:Regular";
+}
+
+/* Sending */
+.request-screen h1 {
+  position: absolute;
+  top: 25dvh;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 700 20px/1.2 "Inter:Bold";
+}
+.request-icon {
+  position: absolute;
+  top: 35.8dvh;
+  left: 50%;
+  width: 147px;
+  height: 147px;
+  border-radius: 50%;
+  background: #cf666c;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+}
+.request-icon img {
+  width: 59px;
+  height: 59px;
+  filter: brightness(0) invert(1);
+}
+.progress-list {
+  position: absolute;
+  top: 58.2dvh;
+  left: 50%;
+  width: min(303px, calc(100% - 50px));
+  transform: translateX(-50%);
+  display: grid;
+  gap: 27px;
+}
+.progress-list > div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 16px;
+  opacity: 0;
+  animation: reveal 0.25s forwards;
+}
+.progress-list img {
+  width: 24px;
+  height: 24px;
+}
+
+/* Maps and dispatched */
+.dispatched-screen {
+  text-align: center;
+}
+.success-icon {
+  position: absolute;
+  top: 20.8dvh;
+  left: 50%;
+  width: 147px;
+  height: 147px;
+  transform: translateX(-50%);
+}
+.dispatched-screen h1 {
+  position: absolute;
+  top: 40dvh;
+  left: 0;
+  right: 0;
+  font: 600 24px/1.2 "Inter:Semi Bold";
+}
+.dispatched-screen > p {
+  position: absolute;
+  top: 45.1dvh;
+  left: 0;
+  right: 0;
+  font: 500 16px/1.2 "Inter:Medium";
+}
+.dispatched-screen > .map-panel {
+  position: absolute;
+  top: 49.7dvh;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.map-panel {
+  width: min(343px, calc(100% - 40px));
+  height: 257px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background: white;
+  text-align: left;
+  font-family: "Roboto:Regular";
+}
+.map-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.map-time {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  width: 95px;
+  height: 31px;
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #333;
+  border-radius: 2px;
+  font-size: 11px;
+}
+.map-time strong {
+  width: 42px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-right: 1px solid #aaa;
+  font-family: "Roboto:Medium";
+}
+.map-time span {
+  flex: 1;
+  text-align: center;
+  color: #565656;
+}
+.zoom-controls {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 31px;
+  height: 57px;
+}
+.street-view {
+  position: absolute;
+  top: 69px;
+  right: 7px;
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+.street-view img {
+  width: 12px;
+  height: 20px;
+}
+.google-logo {
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  width: 66px;
+  height: 26px;
+}
+.map-legal {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 15px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0 5px;
+  background: rgba(245, 245, 245, 0.9);
+  color: rgba(0, 0, 0, 0.8);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* Bystander */
+.bystander-content {
+  position: absolute;
+  top: 23.8dvh;
+  left: 50%;
+  width: min(304px, calc(100% - 48px));
+  transform: translateX(-50%);
+  text-align: center;
+}
+.bystander-content h1 {
+  font: 600 24px/1.2 "Inter:Semi Bold";
+}
+.bystander-content > img {
+  width: 114px;
+  height: 114px;
+  margin: 18px auto 8px;
+}
+.bystander-content > p {
+  margin-bottom: 27px;
+  font-size: 16px;
+}
+.situation-card {
+  width: 100%;
+  height: 75px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c6c6c6;
+  border-radius: 10px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.14);
+}
+.situation-card + .situation-card {
+  margin-top: 6px;
+}
+.situation-card strong {
+  font: 500 16px/1.2 "Inter:Medium";
+}
+.situation-card small {
+  font-size: 12px;
+}
+
+/* Trusted contact */
+.lock-screen {
+  background: #000;
+  color: white;
+  min-height: 100dvh;
+}
+.lock-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lock-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+.lock-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.lock-icon {
+  width: 24px;
+  height: 35px;
+  margin: 58px auto 12px;
+}
+.lock-time {
+  font:
+    400 78px/1 "Merge One:Regular",
+    sans-serif;
+  letter-spacing: -0.24px;
+}
+.lock-date {
+  margin-top: 10px;
+  font:
+    400 22px/28px "Merge One:Regular",
+    sans-serif;
+}
+.notification {
+  width: min(386px, calc(100% - 16px));
+  margin-top: 0;
+  padding: 16px 13px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  text-align: left;
+  font: 400 14px/1.25 "Inter:Regular";
+  color: white;
+}
+.notification strong {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Inter:Semi Bold";
+}
+.flashlight,
+.camera {
+  position: absolute;
+  z-index: 2;
+  bottom: 50px;
+  width: 50px;
+  height: 50px;
+}
+.flashlight {
+  left: max(44px, calc(50% - 156px));
+}
+.camera {
+  right: max(44px, calc(50% - 156px));
+}
+
+/* Trusted contact detail */
+.contact-screen {
+  text-align: center;
+}
+.contact-screen h1 {
+  margin-top: 7.8dvh;
+  font: 600 24px/1.2 "Inter:Semi Bold";
+}
+.contact-screen > p {
+  margin-top: 22px;
+  font: 500 16px/1.2 "Inter:Medium";
+}
+.contact-screen > .map-panel {
+  position: relative;
+  margin: 10px auto 0;
+}
+.contact-actions {
+  position: absolute;
+  top: 72dvh;
+  left: 50%;
+  width: min(343px, calc(100% - 40px));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 19px;
+}
+.contact-actions button {
+  height: 49px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(52, 199, 89, 0.45);
+  border-radius: 10px;
+  font: 500 16px/1 "Inter:Medium";
+}
+.contact-actions img {
+  width: 20px;
+  height: 20px;
+}
+.contact-actions .call-contact {
+  background: #34c759;
+  color: white;
+}
+.contact-actions .call-contact img {
+  width: 16px;
+  height: 16px;
+}
+.toast {
+  position: fixed;
+  bottom: 70px;
+  left: 50%;
+  z-index: 30;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #111;
+  color: white;
+  font-size: 13px;
+}
+.fade-in {
+  animation: fade 0.3s ease-out;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 700px) {
+  .ambulance-art {
+    width: 320px;
+  }
+  .home-actions {
+    width: 420px;
+  }
+  .help-options,
+  .bystander-content {
+    width: 380px;
+  }
+  .option-card,
+  .situation-card {
+    height: 80px;
+  }
+  .map-panel {
+    width: min(520px, calc(100% - 80px));
+  }
+  .contact-actions {
+    width: min(520px, calc(100% - 80px));
+  }
+}
+
+@media (max-height: 760px) {
+  .keypad {
+    top: 22dvh;
+    row-gap: 10px;
+    transform: translateX(-50%) scale(0.9);
+    transform-origin: top;
+  }
+  .dial-actions {
+    top: calc(22dvh + 346px);
+    transform: translateX(-50%) scale(0.9);
+  }
+  .ambulance-art {
+    top: 25dvh;
+    width: 240px;
+  }
+  .home-mic-art {
+    top: 59dvh;
+    width: 90px;
+    height: 90px;
+  }
+  .hero-heading {
+    top: 18dvh;
+    font-size: 21px;
+  }
+  .bystander-content {
+    top: 18dvh;
+  }
+  .success-icon {
+    top: 16dvh;
+  }
+  .dispatched-screen h1 {
+    top: 36dvh;
+  }
+  .dispatched-screen > p {
+    top: 41dvh;
+  }
+  .dispatched-screen > .map-panel {
+    top: 46dvh;
+  }
+}
